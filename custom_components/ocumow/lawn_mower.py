@@ -16,6 +16,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import OcuMowConfigEntry
 from .api import OcuMowError
+from .binary_sensor import cloud_boolean
 from .const import COMMAND_DOCK, COMMAND_PAUSE, COMMAND_START
 from .entity import OcuMowEntity
 
@@ -45,6 +46,11 @@ class OcuMowLawnMower(OcuMowEntity, LawnMowerEntity):
         self._optimistic_until = 0.0
         self._command_refresh_task: asyncio.Task[None] | None = None
         self.async_on_remove(self._cancel_command_refresh)
+
+    @property
+    def available(self) -> bool:
+        """Keep normal coordinator availability unless the mower is offline."""
+        return super().available and cloud_boolean(self.device.get("onlineStatus")) is not False
 
     @property
     def activity(self) -> LawnMowerActivity:

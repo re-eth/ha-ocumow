@@ -36,18 +36,23 @@ robot mowers.
 - No external Python package dependency
 
 Entities are shown as unavailable when the mower or cloud does not supply the
-corresponding property.
+corresponding property. When the cloud reports the mower offline, the mower
+entity shows **Unavailable** and the **Online** sensor shows **Off**.
 
-## Installation with HACS
+## Install from Home Assistant Marketplace
 
-1. Open **HACS**.
-2. Search for **OcuMow** in the integrations catalogue.
-3. Open **OcuMow** and select **Download**.
+1. In Home Assistant 2026.11 or later, sign in as an administrator and open
+   **Settings → Marketplace**.
+2. Search for **OcuMow** and open the integration.
+3. Select **Install**, review the version, then select **Install** again.
 4. Restart Home Assistant when prompted.
-5. Go to **Settings → Devices & services → Add integration → OcuMow**.
+5. Follow the setup prompts. If setup doesn't open automatically, go to
+   **Settings → Devices & services → Add integration → OcuMow**.
 
-OcuMow is included in the default HACS catalogue, so adding this GitHub
-repository as a custom repository is no longer required.
+If you already installed OcuMow through HACS, Marketplace keeps it installed
+and manages updates. You can find updates under **Settings → Updates**.
+
+## Set up your mower
 
 The setup form signs in with the same account used by the OcuMow app. The
 integration uses the European cloud endpoint selected by the app. If the
